@@ -1,73 +1,73 @@
 # Omkar Gutal | Data Scientist & AI/ML Engineer Portfolio
 
-A premium, dynamic portfolio website built with **Next.js**, **Tailwind CSS**, and **MongoDB**. Designed to showcase end-to-end Machine Learning solutions, AI projects, and professional journey with a modern, high-impact aesthetic.
+A portfolio website built with **Next.js**, **Tailwind CSS**, and **PostgreSQL**.
 
 ## 🚀 Live Features
-- **Dynamic Content**: All projects, certificates, and work experiences are served live from MongoDB.
+- **Dynamic Content**: All projects, certificates, and work experiences are served live from PostgreSQL.
 - **Admin Studio**: A built-in, passcode-protected dashboard (`/admin`) for adding new data without touching code.
-- **Responsive Design**: Optimized for all devices with glassmorphism and smooth Framer Motion animations.
-- **Impact Focused**: Showcases real-world metrics and ML solution deployments.
+- **Hand-drawn UI**: Rough.js outlines and sketches, with a p5.brush illustration.
 
 ## 🛠 Tech Stack
-- **Frontend**: Next.js 15+, React 19, Framer Motion, Tailwind CSS
+- **Frontend**: Next.js 16, React 19, Tailwind CSS, Rough.js, p5.brush
 - **Backend**: Next.js API Routes (Serverless)
-- **Database**: MongoDB (via Mongoose)
+- **Database**: PostgreSQL (Neon on Vercel) via `pg`
 - **Icons**: Lucide React
-- **Containerization**: Docker & Docker Compose
 
 ## 📦 Getting Started
 
 ### Prerequisites
-- Node.js 18+
-- MongoDB (Local or Atlas)
-- Docker (Optional)
+- Node.js 20.9+
+- PostgreSQL (local, or Neon through the Vercel Marketplace)
 
 ### Local Development
-1. **Clone the repository**
-2. **Install dependencies**
+1. **Install dependencies**
    ```bash
    npm install
    ```
-3. **Setup Environment Variables**
-   Create a `.env` file in the root:
+2. **Set the environment variable** in `.env.local` (see `.env.example`)
    ```env
-   MONGODB_URI=your_mongodb_connection_string
+   DATABASE_URL=postgresql://user@localhost:5432/portfolio
+   ADMIN_PASSCODE=choose-a-long-random-passcode
+   ```
+3. **Create the tables and initial content**
+   ```bash
+   createdb portfolio
+   psql -d portfolio -f db/schema.sql -f db/seed.sql
    ```
 4. **Run the development server**
    ```bash
    npm run dev
    ```
-5. **Seed the Database (Optional)**
-   If you want to populate the database with initial data:
-   ```bash
-   npx tsx scripts/seed.ts
-   ```
 
 ---
 
-## 🐳 Docker Deployment (Recommended)
+## 🔄 GitHub auto-sync
+Add the topic `portfolio` to a public repository (on GitHub: the gear next to **About**) and it appears under Projects within about an hour.
 
-This project is fully containerized and production-ready.
+| Portfolio field | Comes from |
+|---|---|
+| Title | Repository name |
+| Description | Repository description |
+| Tags | Other topics, or the main language |
+| Category | Topic `nlp`, `genai`, `llm`, `rag`, `deep-learning`, `machine-learning`, `mlops` or `data-science` |
+| Live demo | Repository website |
 
-### Run with Docker Compose
-To start the app and a local MongoDB instance together:
-```bash
-docker-compose up --build
-```
-*App will be available at `http://localhost:3000`.*
+A project added by hand with the same repository URL takes priority. Private repositories are never synced.
 
-### Run standalone Docker Image
-```bash
-docker build -t portfolio-app .
-docker run -p 3000:3000 --env MONGODB_URI=your_uri portfolio-app
-```
+---
+
+## ▲ Deploy on Vercel
+1. Import the repository into Vercel.
+2. In the project's **Storage** tab, add a **Neon** Postgres database. This sets `DATABASE_URL`. Under **Settings → Environment Variables**, add `ADMIN_PASSCODE`.
+3. In the Neon SQL editor, run `db/schema.sql`, then `db/seed.sql`.
+4. Redeploy.
 
 ---
 
 ## 🔐 Data Studio (Admin)
 To update your portfolio live:
 1. Navigate to `/admin`.
-2. Enter your secret passcode.
+2. Enter your passcode (the value of `ADMIN_PASSCODE`).
 3. Fill out the forms to instantly push new Projects, Journey items, or Education entries to your live site.
 
 ## 📄 License
