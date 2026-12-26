@@ -1,58 +1,45 @@
 @import "tailwindcss";
 
+/* Flat colour roles. Components use these names, never raw hex values. */
 @theme {
-  --color-brand-blue: #3b82f6;
-  --color-brand-purple: #8b5cf6;
-  --color-brand-dark: #0f172a;
-  --color-brand-darker: #020617;
+  --color-paper: #f2f4f3;
+  --color-surface: #ffffff;
+  --color-ink: #182320;
+  --color-muted: #4c5b56;
+  --color-line: #c9d1ce;
+  --color-accent: #1d4ed8;
+  --color-danger: #a4231a;
+  --font-sans: var(--font-body), sans-serif;
+  --font-display: var(--font-heading), sans-serif;
 }
 
-:root {
-  --background: #020617; /* brand-darker */
-  --foreground: #f8fafc;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), sans-serif;
-  overflow-x: hidden;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
 }
 
-/* Glassmorphism */
-.glass {
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+h1, h2, h3 {
+  font-family: var(--font-display);
 }
 
-.glass-card {
-  background: linear-gradient(145deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 1rem;
+a, button {
+  transition: color 0.15s, background-color 0.15s;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #020617;
-}
-::-webkit-scrollbar-thumb {
-  background: #1e293b;
+.field {
+  width: 100%;
+  border: 1px solid var(--color-line);
   border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--color-surface);
+  padding: 0.7rem 0.8rem;
 }
 
-/* Gradient Text */
-.text-gradient {
-  background: linear-gradient(to right, #60a5fa, #c084fc);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }

@@ -1,38 +1,28 @@
 import { NextResponse } from 'next/server';
-import connectToDatabase from '@/lib/mongodb';
-import { Project, Journey, Education, Insight } from '@/models';
+import { isAuthorized } from '@/lib/auth';
+import { addEntry, isEntryType } from '@/lib/portfolio';
+
+const unauthorized = () => NextResponse.json({ error: 'Invalid passcode' }, { status: 401 });
+
+// Lets the admin page check a passcode before showing the forms
+export async function GET(req: Request) {
+  return isAuthorized(req) ? NextResponse.json({ success: true }) : unauthorized();
+}
 
 export async function POST(req: Request) {
+  if (!isAuthorized(req)) return unauthorized();
+
   try {
-    await connectToDatabase();
-    
-    const body = await req.json();
-    const { type, data } = body;
+    const { type, data } = await req.json();
 
     if (!type || !data) {
       return NextResponse.json({ error: 'Missing type or data' }, { status: 400 });
     }
-
-    let savedItem;
-
-    switch (type) {
-      case 'project':
-        savedItem = await Project.create(data);
-        break;
-      case 'journey':
-        savedItem = await Journey.create(data);
-        break;
-      case 'education':
-        savedItem = await Education.create(data);
-        break;
-      case 'insight':
-        savedItem = await Insight.create(data);
-        break;
-      default:
-        return NextResponse.json({ error: 'Invalid type' }, { status: 400 });
+    if (!isEntryType(type)) {
+      return NextResponse.json({ error: 'Invalid type' }, { status: 400 });
     }
 
-    return NextResponse.json({ success: true, item: savedItem });
+    return NextResponse.json({ success: true, item: await addEntry(type, data) });
   } catch (error: unknown) {
     console.error('API Error:', error);
     return NextResponse.json({ error: error instanceof Error ? error.message : 'Unknown error' }, { status: 500 });
